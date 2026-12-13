@@ -84,4 +84,17 @@ export const freeResources: FreeResource[] = [
     fileType: 'DOCX',
     fileUrl: '/resources/fm-checklist.docx',
   },
+  {
+    _id: 'turnover-rent-calculator',
+    title: 'Turnover Rent Calculator',
+    resourceType: 'template',
+    description:
+      'A small Excel spreadsheet for calculating the annual top-up (turnover) rental due, based on the turnover clauses embedded in lease contracts.',
+    intendedUse:
+      'Enter the turnover declared by the tenant, the turnover percentage (a single rate or a staggered rate with bands) and the rent charged each month. The sheet works out whether turnover rent is payable or not. It opens with a worked example: overwrite the figures with your own and check them against the clause in your lease.',
+    thumbnail: '/resources/turnover-rent-calculator-preview.jpg',
+    thumbnailAlt: 'The Turnover Rent Calculator spreadsheet with a worked example',
+    fileType: 'XLSX',
+    fileUrl: '/resources/turnover-rent-calculator.xlsx',
+  },
 ]
