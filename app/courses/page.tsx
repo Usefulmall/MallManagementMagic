@@ -2,6 +2,7 @@ export const dynamic = 'force-dynamic'
 
 import { client } from '@/lib/sanity'
 import { GraduationCap, ExternalLink } from 'lucide-react'
+import { staticCourses, REGION_ORDER } from '@/lib/courses'
 
 async function getCourses() {
   try {
@@ -16,7 +17,12 @@ async function getCourses() {
 }
 
 export default async function CoursesPage() {
-  const courses = await getCourses()
+  const cmsCourses = await getCourses()
+  const courses: any[] = [...staticCourses, ...cmsCourses]
+  const regions = [
+    ...REGION_ORDER.filter((r) => courses.some((c) => c.countryRegion === r)),
+    ...Array.from(new Set<string>(courses.map((c) => c.countryRegion || 'Other').filter((r: string) => !REGION_ORDER.includes(r)))),
+  ]
 
   return (
     <div className="space-y-10 py-6">
@@ -43,41 +49,51 @@ export default async function CoursesPage() {
           </p>
         </div>
       ) : (
+        <div className="space-y-12">
+          {regions.map((region) => (
+            <section key={region} className="space-y-5">
+              <h2 className="font-serif text-2xl font-bold text-[#0e2145] border-b-2 border-[#F0BE35] inline-block pb-1">{region}</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {courses.map((course: any) => (
-            <div key={course._id} className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                <div className="flex items-start justify-between gap-2">
-                  <h2 className="font-serif text-xl font-bold text-gray-900 leading-snug">{course.courseName}</h2>
-                  {course.deliveryMode && (
-                    <span className="bg-gray-100 text-gray-700 text-xs font-mono px-2.5 py-1 rounded-full uppercase font-medium whitespace-nowrap">
-                      {course.deliveryMode}
-                    </span>
+              {courses.filter((c: any) => (c.countryRegion || 'Other') === region).map((course: any) => (
+                <div key={course._id} className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <h2 className="font-serif text-xl font-bold text-gray-900 leading-snug">{course.courseName}</h2>
+                      {course.deliveryMode && (
+                        <span className="bg-gray-100 text-gray-700 text-xs font-mono px-2.5 py-1 rounded-full uppercase font-medium max-w-[45%] text-right leading-snug">
+                          {course.deliveryMode}
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm font-semibold text-[#0e2145]">Provider: {course.provider}</p>
+                    {(course.subjectCategory) && (
+                      <p className="text-xs text-gray-400 font-mono">
+                        {[course.subjectCategory].filter(Boolean).join(' • ')}
+                      </p>
+                    )}
+                    <p className="text-sm text-gray-700 leading-relaxed pt-1">{course.description}</p>
+                  </div>
+    
+                  {course.providerLink && (
+                    <div className="pt-4 border-t border-gray-100">
+                      <a
+                        href={course.providerLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e2145] hover:underline"
+                      >
+                        View Provider Page <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    </div>
                   )}
                 </div>
-                <p className="text-sm font-semibold text-[#0e2145]">Provider: {course.provider}</p>
-                {(course.countryRegion || course.subjectCategory) && (
-                  <p className="text-xs text-gray-400 font-mono">
-                    {[course.subjectCategory, course.countryRegion].filter(Boolean).join(' • ')}
-                  </p>
-                )}
-                <p className="text-sm text-gray-700 leading-relaxed pt-1">{course.description}</p>
-              </div>
-
-              {course.providerLink && (
-                <div className="pt-4 border-t border-gray-100">
-                  <a
-                    href={course.providerLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#0e2145] hover:underline"
-                  >
-                    View Provider Page <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              )}
+              ))}
             </div>
+            </section>
           ))}
+          <p className="text-xs text-gray-500 max-w-2xl leading-relaxed">
+            Course details were taken from each provider&apos;s own website in December 2026. Dates, fees and content change, so please confirm with the provider before you enrol. Listing here is not an endorsement. Know a course that should be here? Please use the contact page.
+          </p>
         </div>
       )}
     </div>
