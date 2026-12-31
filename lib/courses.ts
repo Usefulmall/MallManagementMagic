@@ -11,7 +11,7 @@ export type FreeCourse = {
   providerLink: string
 }
 
-export const REGION_ORDER = ['South Africa', 'United States / International', 'Australia', 'Middle East', 'India', 'Online (private providers)']
+export const REGION_ORDER = ['South Africa', 'United Kingdom', 'United States / International', 'Australia', 'Middle East', 'India', 'Online (private providers)']
 
 export const staticCourses: FreeCourse[] = [
   {
@@ -66,6 +66,17 @@ export const staticCourses: FreeCourse[] = [
     description:
       'An online short course on the principles and techniques of the property business, including marketing, leasing and managing a property portfolio, practised by managing a fictional building. It is a general property course and does not specifically mention shopping centres.',
     providerLink: 'https://ebe.uct.ac.za/cpd/events/getsmarter-property-management-marketing-contracts-and-administration',
+  },
+  {
+    _id: 'revo-diploma-retail-leisure-place-management',
+    courseName: 'Revo Diploma in Retail & Leisure Place Management (Cert HE)',
+    provider: 'Revo Educational Trust, delivered by Solent University (Southampton, UK)',
+    countryRegion: 'United Kingdom',
+    deliveryMode: 'Online, 12 study days over 12 months',
+    subjectCategory: 'Shopping centre / place management',
+    description:
+      'A Level 4 academic qualification (Certificate of Higher Education), created for the retail and property industry. Modules include principles of retail and leisure management, management, operations, health and safety (facilities, service charges, environmental impact), property law and data governance, and marketing. Designed to fit around a full-time job, and delivered online in English. Revo describes it as the industry qualification for centre management teams.',
+    providerLink: 'https://revocommunity.org/education/revo-diploma/',
   },
   {
     _id: 'icsc-rrei',
